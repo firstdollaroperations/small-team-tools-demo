@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Calculate Reorder Quantity with Stock on Order — Small Team Tools</title>
+  <meta name="description" content="Calculate a reorder quantity without counting incoming stock twice. Three worked examples explain the reorder point, target stock and zero-order cases.">
+  <link rel="canonical" href="https://small-team-tools.brandon-j-criss.chatgpt.site/reorder-quantity">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How much should you reorder? Count incoming stock first.">
+  <meta property="og:description" content="A practical guide with three worked examples and a free browser calculator.">
+  <meta property="og:url" content="https://small-team-tools.brandon-j-criss.chatgpt.site/reorder-quantity">
+  <meta property="og:image" content="https://small-team-tools.brandon-j-criss.chatgpt.site/assets/stock-example.png">
+  <meta property="og:image:alt" content="Stock and Reorder workbook with invented example quantities">
+  <meta name="theme-color" content="#183348">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./index.html" aria-label="Small Team Tools home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Small Team Tools</a>
+    <nav aria-label="Main navigation"><a href="./index.html#workbooks">Workbooks</a><a href="./index.html#try-it">Free calculator</a></nav>
+  </header>
+  <main id="main" class="guide wrap">
+    <article>
+      <header class="guide-heading"><p class="eyebrow">Practical stock records</p><h1>How to calculate reorder quantity when stock is already on order</h1><p class="intro">Add incoming stock before deciding what to buy next. A simple rule, three examples and a calculator you can try.</p></header>
+      <p>Start by adding the stock you have to the stock you have already ordered. Then compare that total with your reorder point. This keeps incoming units in the calculation instead of treating them as another purchase you still need to make.</p>
+      <h2>Gather four quantities</h2>
+      <dl class="guide-definitions">
+        <div><dt>In stock</dt><dd>Units you have now.</dd></div>
+        <div><dt>On order</dt><dd>Units ordered but not yet received.</dd></div>
+        <div><dt>Reorder point</dt><dd>The total at or below which you check whether to order more.</dd></div>
+        <div><dt>Target stock</dt><dd>The level you want the combined quantity to reach.</dd></div>
+      </dl>
+      <p>Use the same unit for all four numbers, such as individual boxes or packs. Enter whole, nonnegative quantities. The target must be at least the reorder point. Enter zero when you know a quantity is zero; leave an unknown quantity unresolved rather than treating it as zero.</p>
+      <h2>Apply the rule</h2>
+      <div class="guide-rule"><p><strong>Combined quantity = in stock + on order</strong></p><p>If that total is above the reorder point, the suggested order is zero. Otherwise, subtract the combined quantity from the target, with a minimum result of zero.</p></div>
+      <h2>Compare three examples</h2>
+      <div class="guide-table" role="region" aria-label="Reorder examples" tabindex="0"><table><caption>Whole units, using the rule above</caption><thead><tr><th scope="col">In stock</th><th scope="col">On order</th><th scope="col">Reorder point</th><th scope="col">Target</th><th scope="col">Order</th></tr></thead><tbody><tr><td>3</td><td>2</td><td>5</td><td>15</td><td><strong>10</strong></td></tr><tr><td>6</td><td>0</td><td>5</td><td>15</td><td><strong>0</strong></td></tr><tr><td>3</td><td>2</td><td>5</td><td>5</td><td><strong>0</strong></td></tr></tbody></table></div>
+      <h3>At the trigger: fill the gap</h3><p>You have 3 units in stock and 2 on order. The combined quantity is 5, equal to the reorder point. Subtract it from the target of 15: <strong>15 − 5 = 10 units</strong>. The 2 incoming units are included, so they are not ordered again.</p>
+      <h3>Above the trigger: no order</h3><p>With 6 in stock and 0 on order, the total is above the reorder point of 5. The suggestion is zero, even though stock is below the target of 15. This rule does not refill to the target after every change.</p>
+      <h3>Target already met: no order</h3><p>With 3 in stock, 2 on order, a reorder point of 5 and a target of 5, the combined quantity already meets the target. The suggested order is <strong>5 − 5 = 0</strong>.</p>
+      <h2>Update both balances when stock arrives</h2><p>If the 2 incoming units are received, change in stock from 3 to 5 and on order from 2 to 0. The combined quantity stays at 5. Leaving the received units in both fields would count them twice.</p>
+      <p>This is a current-balance calculation using thresholds you choose. It does not forecast demand, account for delivery timing, recommend safety-stock levels or place an order. Check the inputs and your purchasing needs before acting.</p>
+      <aside class="guide-cta" aria-labelledby="try-heading"><h2 id="try-heading">Try your own quantities</h2><p>The free calculator runs in your browser and sends no entries. No account is needed.</p><a class="button" href="./index.html#try-it">Open the reorder calculator</a><p class="preview-note">You can also explore the <a href="./index.html#workbooks">editable workbook preview</a>. Purchasing is not available yet.</p></aside>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><a class="brand" href="./index.html">Small Team Tools</a><p>Practical workbooks. Your own records.</p><span>© 2026 Small Team Tools</span></footer>
+</body>
+</html>

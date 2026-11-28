@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Small Team Tools — Stock &amp; Equipment Workbooks</title>
+  <meta name="description" content="Preview editable stock and equipment tracking workbooks for small teams. Try a local reorder calculator and explore actual workbook examples.">
+  <link rel="canonical" href="https://small-team-tools.brandon-j-criss.chatgpt.site/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Small Team Tools — Stock & Equipment Workbooks">
+  <meta property="og:description" content="Practical editable workbooks for shared equipment and everyday stock. Explore the preview and try the reorder example.">
+  <meta property="og:url" content="https://small-team-tools.brandon-j-criss.chatgpt.site/">
+  <meta property="og:image" content="https://small-team-tools.brandon-j-criss.chatgpt.site/assets/stock-example.png">
+  <meta property="og:image:alt" content="Synthetic example from the Stock and Reorder workbook">
+  <meta name="theme-color" content="#183348">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#top" aria-label="Small Team Tools home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Small Team Tools</a>
+    <nav aria-label="Main navigation"><a href="#workbooks">Workbooks</a><a href="#try-it">Try an example</a><a href="#availability">Availability</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Editable workbooks for small teams</p>
+        <h1 id="hero-title">Stock and equipment,<br>organized in a spreadsheet.</h1>
+        <p class="intro">See what needs reordering, who has shared equipment, and which planned service dates are coming up.</p>
+        <div class="hero-actions"><a class="button" href="#try-it">Try the reorder example</a><a class="text-link" href="#workbooks">Explore the workbooks</a></div>
+        <p class="preview-note">Product preview. Purchasing is not available yet.</p>
+      </div>
+      <aside class="at-a-glance" aria-label="What is included">
+        <div class="small-label">Two focused tools</div>
+        <div class="tool-line"><span class="tool-icon" aria-hidden="true">▦</span><div><strong>Stock and Reorder</strong><p>Current balances and order quantities</p></div></div>
+        <div class="tool-line"><span class="tool-icon" aria-hidden="true">▤</span><div><strong>Equipment Checkout</strong><p>Loan records and planned service dates</p></div></div>
+        <div class="file-note">Editable XLSX files<br><span>Blank workbooks, worked examples and a guide</span></div>
+      </aside>
+    </section>
+
+    <section class="workbook-section wrap" id="workbooks" aria-labelledby="stock-title">
+      <div class="section-heading"><p class="eyebrow">The workbooks</p><h2 id="stock-title">Stock and Reorder</h2><p>Give each item a home, a reorder point and a target. The workbook subtracts stock already on order before suggesting more.</p></div>
+      <div class="product-meta"><span><strong>200</strong> unique SKU records</span><span>One location per SKU</span><span>Missing inputs and duplicate IDs flagged</span></div>
+      <figure class="workbook-image">
+        <a href="./assets/stock-example.png" target="_blank" rel="noopener" aria-label="Open the full Stock and Reorder screenshot in a new tab"><img src="./assets/stock-example.png" alt="Stock and Reorder workbook showing six invented items, three reorder lines and quantities to order." fetchpriority="high"></a>
+        <figcaption>Actual workbook screenshot with invented example data. <a href="./assets/stock-example.png" target="_blank" rel="noopener">View full size</a></figcaption>
+      </figure>
+      <p class="product-detail">Track the same item at separate locations by assigning a distinct SKU to each location. The workbook uses current balances; it does not keep a transaction ledger or place orders.</p>
+    </section>
+
+    <section class="demo-section" id="try-it" aria-labelledby="demo-title">
+      <div class="wrap demo-layout">
+        <div class="demo-copy"><p class="eyebrow">Try the calculation</p><h2 id="demo-title">How much should<br>you reorder?</h2><p>Change the numbers to see the workbook’s rule in action. When stock plus incoming units reaches or falls below the reorder point, the suggestion fills the gap to your target.</p><p class="quiet">This is an illustrative example. Choose thresholds that suit your own business.</p><p class="guide-link"><a href="./reorder-quantity.html">Read the worked examples: count stock on order once</a></p><p class="privacy-note">The calculator runs in your browser and sends no entries. No account is needed.</p></div>
+        <div class="calculator">
+          <form id="reorder-form" novalidate>
+            <div class="inputs-grid">
+              <div class="field"><label for="on-hand">In stock</label><input id="on-hand" name="onHand" type="number" min="0" step="1" inputmode="numeric" value="3" aria-describedby="quantity-help"><span>Units you have now</span></div>
+              <div class="field"><label for="on-order">On order</label><input id="on-order" name="onOrder" type="number" min="0" step="1" inputmode="numeric" value="2" aria-describedby="quantity-help"><span>Units already ordered</span></div>
+              <div class="field"><label for="reorder-point">Reorder point</label><input id="reorder-point" name="reorderPoint" type="number" min="0" step="1" inputmode="numeric" value="5" aria-describedby="quantity-help"><span>Trigger at or below this total</span></div>
+              <div class="field"><label for="target-stock">Target stock</label><input id="target-stock" name="target" type="number" min="0" step="1" inputmode="numeric" value="15" aria-describedby="quantity-help"><span>The level to order up to</span></div>
+            </div>
+            <p id="quantity-help" class="field-help">Use whole, nonnegative quantities. Target stock must be at least the reorder point.</p>
+            <div class="calculation-result" id="result" aria-live="polite" aria-atomic="true">
+              <span class="result-label" id="result-label">Suggested reorder</span>
+              <p class="result-number"><output id="reorder-quantity" for="on-hand on-order reorder-point target-stock">10</output><span id="result-unit">units</span></p>
+              <p id="calculation-explanation">5 units in stock or on order. Order 10 to reach a target of 15.</p>
+            </div>
+            <button class="reset-button" type="reset">Reset example</button>
+            <noscript><p class="no-script">Enable JavaScript to change this example. With 3 in stock and 2 on order, a reorder point of 5 and target of 15 suggest 10 units.</p></noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="equipment-section wrap" aria-labelledby="equipment-title">
+      <div class="section-heading"><p class="eyebrow">Shared equipment</p><h2 id="equipment-title">Equipment Checkout and Service Due</h2><p>Keep equipment IDs and loan history together. Record the return date on the original loan, then review overdue loans and your planned service dates.</p></div>
+      <div class="product-meta"><span><strong>100</strong> equipment records</span><span><strong>500</strong> checkout records</span><span>Duplicate and unknown IDs flagged</span></div>
+      <div class="equipment-grid">
+        <figure class="workbook-image overview-image"><a href="./assets/equipment-overview.png" target="_blank" rel="noopener" aria-label="Open the full Equipment Overview screenshot in a new tab"><img src="./assets/equipment-overview.png" alt="Equipment overview showing six invented items, three items checked out and counts for overdue loans and planned service dates." loading="lazy"></a><figcaption>The overview brings the current records together. <a href="./assets/equipment-overview.png" target="_blank" rel="noopener">View full size</a></figcaption></figure>
+        <div class="equipment-detail"><h3>A clear record for every loan</h3><p>Each loan has a unique ID, borrower, checkout date, due date and return date. Open loans and multiple open records remain visible.</p><figure class="workbook-image"><a href="./assets/equipment-checkout.png" target="_blank" rel="noopener" aria-label="Open the full Checkout Log screenshot in a new tab"><img src="./assets/equipment-checkout.png" alt="Checkout log with invented borrowers and examples of overdue, open, returned and due-today loans." loading="lazy"></a><figcaption>Actual workbook, invented example records. <a href="./assets/equipment-checkout.png" target="_blank" rel="noopener">View full size</a></figcaption></figure><p class="quiet">“Available” means there are no recorded open loans. Planned service dates come from your entries. Neither label determines whether equipment is safe or fit for use.</p></div>
+      </div>
+    </section>
+
+    <section class="details-section wrap" aria-labelledby="details-title">
+      <h2 id="details-title">Before you use a workbook</h2>
+      <div class="details-grid">
+        <div><h3>Start with a clean copy</h3><p>Save the blank file as your working copy. Follow the Guide tab, edit amber cells and keep formula cells intact. Resolve record checks before relying on the totals.</p><p>Use the reserved rows, sort the whole table and keep backups. Extra rows beyond the stated capacity do not extend every formula. One editor at a time is recommended.</p></div>
+        <div id="compatibility"><h3>Format and compatibility</h3><p>Editable XLSX files with ordinary formulas, filters, validation and conditional formatting. No macros, external links or paid add-ins.</p><p><strong>Recalculation was tested in LibreOfficeDev 26.8.0.0.alpha0 on Linux.</strong> Microsoft Excel, Google Sheets and other LibreOffice versions were not independently tested. Formatting and warnings may vary; verify a sample record in your application.</p></div>
+        <div><h3>Know the limits</h3><p>These are administrative tools. They do not provide accounting, engineering or compliance advice, certify safety, forecast demand, send reminders or automatically purchase stock.</p><p>The intended purchase permission allows internal use and adapted copies for one organization. Template redistribution and resale require permission.</p></div>
+      </div>
+    </section>
+
+    <section class="availability wrap" id="availability" aria-labelledby="availability-title">
+      <div class="availability-copy"><p class="eyebrow">Availability</p><h2 id="availability-title">Interested in a workbook?</h2><p>Ask about availability or compatibility before you choose. Checkout is not available yet, and this site does not collect payment. The prices below are planned launch prices in USD.</p></div>
+      <div class="inquiry-grid">
+        <article class="inquiry-card"><h3>Stock and Reorder</h3><p class="planned-price">Planned price: <strong>$7</strong></p><a class="light-link" href="mailto:firstdollar.operations@gmail.com?subject=Small%20Team%20Tools%20%E2%80%94%20Stock%20and%20Reorder%20inquiry&amp;body=Hello%20First%20Dollar%20Operations%2C%0A%0AI%27m%20interested%20in%20the%20Stock%20and%20Reorder%20workbook.%20Please%20let%20me%20know%20about%20availability.%0A%0AMy%20spreadsheet%20application%20and%20questions%3A%0A">Ask about Stock and Reorder</a></article>
+        <article class="inquiry-card"><h3>Equipment Checkout</h3><p class="planned-price">Planned price: <strong>$9</strong></p><a class="light-link" href="mailto:firstdollar.operations@gmail.com?subject=Small%20Team%20Tools%20%E2%80%94%20Equipment%20Checkout%20inquiry&amp;body=Hello%20First%20Dollar%20Operations%2C%0A%0AI%27m%20interested%20in%20the%20Equipment%20Checkout%20and%20Service%20Due%20workbook.%20Please%20let%20me%20know%20about%20availability.%0A%0AMy%20spreadsheet%20application%20and%20questions%3A%0A">Ask about Equipment Checkout</a></article>
+        <article class="inquiry-card"><h3>Both workbooks</h3><p class="planned-price">Planned bundle price: <strong>$13</strong></p><a class="light-link" href="mailto:firstdollar.operations@gmail.com?subject=Small%20Team%20Tools%20%E2%80%94%20Workbook%20bundle%20inquiry&amp;body=Hello%20First%20Dollar%20Operations%2C%0A%0AI%27m%20interested%20in%20the%20Stock%20and%20Equipment%20workbook%20bundle.%20Please%20let%20me%20know%20about%20availability.%0A%0AMy%20spreadsheet%20application%20and%20questions%3A%0A">Ask about the bundle</a></article>
+      </div>
+      <p class="inquiry-help">Links open your email app. You can also write to <a class="light-link" href="mailto:firstdollar.operations@gmail.com">firstdollar.operations@gmail.com</a>. First Dollar Operations handles Small Team Tools inquiries.</p>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="brand" href="#top">Small Team Tools</a><p>Practical workbooks. Your own records.</p><span>© 2026 Small Team Tools</span></footer>
+</body>
+</html>
