@@ -4,6 +4,8 @@ Calculate how many units to reorder while counting incoming stock once. This fre
 
 [Try the live calculator](https://small-team-tools.brandon-j-criss.chatgpt.site/#try-it) · [Ask about a workbook](https://small-team-tools.brandon-j-criss.chatgpt.site/#availability)
 
+For the free downloadable preview, open [Reorder Calculator v1.0.0-preview.1](https://github.com/firstdollaroperations/small-team-tools-demo/releases/tag/v1.0.0-preview.1) and download **small-team-tools-reorder-v1.0.0.zip** under Assets. The ZIP contains a single HTML calculator and worked guide, a README and the MIT license. No account is needed. Direct opening of the downloaded HTML (`file://`), mobile file handling and other browsers remain unverified; the tested desktop preview ran over localhost HTTP. See the release notes for the checks and limitations.
+
 From this repository's directory, start a local server:
 
 ```sh
